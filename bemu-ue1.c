@@ -292,10 +292,8 @@ int main(int argc, char *argv[]) {
 
   tape.data = (uint8_t *)malloc(sizeof(uint8_t) * tape.len); /* Alloc temp buffer where to read the rom*/
 
-  int i = 0;
-  while (fread(&tape.data[i], 1, 1, tape.file)) { /* Copy it*/
-    i++;
-  }
+  int i = fread(tape.data, 1, tape.len, tape.file); /* Copy it*/
+
 
   fclose(tape.file);
 
